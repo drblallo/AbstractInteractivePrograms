@@ -1,0 +1,43 @@
+\documentclass[aspectratio=169]{beamer}
+\usepackage{tikz,listings}
+\title{Abstract Interactive Programs}
+\subtitle{Parsing as an interactive computation}
+\date{}
+\setbeamertemplate{navigation symbols}{}
+\begin{document}
+\frame{\titlepage}
+\begin{frame}{Suspension at a token boundary}
+For the grammar $S\to a\,b$, a parser that has consumed $a$ must distinguish a temporary lack of input from end of stream.
+\begin{center}
+\begin{tikzpicture}
+\node[draw] (a) at (0,0) {Await $b$};
+\node[draw] (b) at (5,0) {Await EOF};
+\draw[->] (a) -- node[above] {shift $b$} (b);
+\end{tikzpicture}
+\end{center}
+\end{frame}
+\begin{frame}{What must survive suspension?}
+After $a$, the residual language is
+\[
+  a^{-1}L = \{w\mid aw\in L\} = \{b\}.
+\]
+An empty buffer leaves this obligation open. An explicit end marker
+discharges it with a syntax error.
+\begin{block}{Compiler question}
+How can generated code return control to the caller while retaining
+the obligation to read $b$?
+\end{block}
+\end{frame}
+
+\begin{frame}{From continuations to parser states}
+A suspended read captures a continuation $k$ mapping the next event
+to the next parser configuration.
+\begin{itemize}
+\item For $L=\{ab\}$, a finite control label suffices.
+\item For balanced parentheses, the prefixes $($ repeated $n$ times
+require distinct continuations for every $n$.
+\item An LR parser stores pending contexts on a stack. Resumption
+dispatches on the top state and the supplied lookahead.
+\end{itemize}
+\end{frame}
+\end{document}

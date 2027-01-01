@@ -1,0 +1,31 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,listings,forest}
+\begin{document}
+\section{Representing suspension}
+Consider a deterministic LR parser \cite{knuth}. A compiler can represent the continuation at an input request by a control label and the live parser stack.
+\[
+\frac{\operatorname{ACTION}(\operatorname{top}(\sigma),b)=\operatorname{shift}(q)}
+{\langle \sigma,bw\rangle\longrightarrow\langle \sigma b q,w\rangle}
+\]
+\begin{lstlisting}
+enum Event { Token(TokenKind), EndOfStream }
+\end{lstlisting}
+Here $\sigma$ is an alternating stack of states and grammar symbols.
+The shift consumes $b$ and pushes both the symbol and its target state $q$.
+A reduction can instead reuse the same lookahead, so the driver must
+retain that token until a shift consumes it or parsing terminates.
+
+\section{Distinguishing suspended computations}
+Let $D$ be the language of balanced parentheses and let $\ell$ and $r$
+denote the opening and closing tokens. After reading $\ell^n$, the parser
+must accept the suffix $r^n$ followed by end of stream. For every $m\ne n$,
+the string $\ell^m r^n$ is unbalanced. Thus each pair of distinct depths
+admits a suffix that distinguishes their continuations.
+
+A compiler that assigns a finite label to each suspension site must
+therefore preserve additional data. A depth counter suffices for this
+recognizer. A parser constructing a syntax tree may also need to retain
+the partially constructed subtrees.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
