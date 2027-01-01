@@ -118,12 +118,12 @@ The \structure{\textbf{valid actions}} $V(s)\subseteq\Sigma$ are those the user 
 \begin{frame}{Actions as state transitions}
 \large
 \[
-\begin{aligned}
-  \mathrm{edit}(\mathrm{State}) &\to \mathrm{State} \\[.5em]
-  \mathrm{save}(\mathrm{State}) &\to \mathrm{State} \\[.5em]
-  \mathrm{cancel}(\mathrm{State}) &\to \mathrm{State} \\[.5em]
-  \mathrm{noAction}(\mathrm{State}) &\to \mathrm{State} \\[.5em]
-  \mathrm{fillField}(\mathrm{State},\mathrm{String}) &\to \mathrm{State}
-\end{aligned}
+\begin{array}{l@{\;:\;}l}
+  \mathrm{edit} & \mathrm{State} \to \mathrm{State} \\[.5em]
+  \mathrm{save} & \mathrm{State} \to \mathrm{State} \\[.5em]
+  \mathrm{cancel} & \mathrm{State} \to \mathrm{State} \\[.5em]
+  \mathrm{noAction} & \mathrm{State} \to \mathrm{State} \\[.5em]
+  \mathrm{fillField} & \mathrm{State} \times \mathrm{String} \to \mathrm{State}
+\end{array}
 \]
 \end{frame}
