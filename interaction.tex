@@ -239,3 +239,32 @@ What happens if the user presses \texttt{A} while viewing a profile?
   \node[amber,font=\small\bfseries] at (5.9,-6.25) {Constrained input};
 \end{tikzpicture}
 \end{frame}
+
+\begin{frame}{Nested systems: actions as data}
+\centering
+\begin{tikzpicture}[ink,thick,>=stealth,
+  labeltext/.style={anchor=west,font=\bfseries,text=forestGreen},
+  command/.style={rounded corners=2pt,minimum width=1.6cm,
+    minimum height=.65cm,font=\ttfamily,fill=ink!9}]
+  \draw[rounded corners=4pt,forestGreen,fill=forestGreen!5]
+    (0,0) rectangle (13,5.25);
+  \node[labeltext] at (.3,4.76) {Webpage};
+  \node[anchor=west] at (.3,4.08) {Stores a replay};
+  \foreach \x/\cmd in {6/Left,10.6/Right}
+    \node[command] at (\x,4.08) {\cmd};
+  \node[command,fill=forestGreen,text=white] (jump) at (8.3,4.08) {Jump};
+  \draw[rounded corners=3pt,forestGreen,fill=white]
+    (.3,.3) rectangle (12.7,2.85);
+  \node[labeltext] at (.6,2.35) {Game};
+  \node[anchor=west] at (.6,1.52) {Applies a transition};
+  \node[forestGreen] (fn) at (8.3,2.12) {$\mathrm{jump}\colon\mathrm{State}\to\mathrm{State}$};
+  \draw[->,sea] (jump.south)--node[right,font=\small] {Replay this command} (fn.north);
+  \node (start) at (5.9,1.02) {Grounded};
+  \node (finish) at (10.7,1.02) {Airborne};
+  \draw[->,sea] (start)--node[above] {$\mathrm{jump}$} (finish);
+\end{tikzpicture}
+
+\medskip
+The webpage can store, copy, or transmit \texttt{Jump} without moving the player.
+The game changes state when it executes the command.
+\end{frame}
