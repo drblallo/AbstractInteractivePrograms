@@ -64,6 +64,7 @@ no action can be thought of a action too
 \end{frame}
 
 \begin{frame}{Interface and valid actions}
+Let $S$ be the set of all possible states.\par\medskip
 The \structure{\textbf{interface}} $\Sigma$ is the set of all actions a user can take across all states.
 
 \medskip
@@ -160,8 +161,8 @@ Let $\Sigma$ be the set of keystrokes. What happens when we press \texttt{A}?
   \node[result,red!65!black] at (6.6,.29) {Reject \texttt{A}};
   \node[result,forestGreen] at (6.6,-.59) {Insert \texttt{A}};
   \draw[ink!20] (4.68,-.15)--(9.32,-.15);
-  \node at (0,-1.75) {$\forall s,\ V(s)=\Sigma$};
-  \node at (7,-1.75) {$\exists s,\ V(s)\subsetneq\Sigma$};
+  \node at (0,-1.75) {$\forall s\in S,\ V(s)=\Sigma$};
+  \node at (7,-1.75) {$\exists s\in S,\ V(s)\subsetneq\Sigma$};
 \end{tikzpicture}
 
 \medskip
