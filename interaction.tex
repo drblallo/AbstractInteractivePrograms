@@ -240,31 +240,39 @@ What happens if the user presses \texttt{A} while viewing a profile?
 \end{tikzpicture}
 \end{frame}
 
-\begin{frame}{Nested systems: actions as data}
+\begin{frame}{A function in the game is data for the webpage}
 \centering
 \begin{tikzpicture}[ink,thick,>=stealth,
-  labeltext/.style={anchor=west,font=\bfseries,text=forestGreen},
-  command/.style={rounded corners=2pt,minimum width=1.6cm,
-    minimum height=.65cm,font=\ttfamily,fill=ink!9}]
+  layer/.style={anchor=west,font=\bfseries,text=forestGreen},
+  code/.style={font=\large},
+  player/.style={fill=forestGreen,rounded corners=1pt}]
   \draw[rounded corners=4pt,forestGreen,fill=forestGreen!5]
-    (0,0) rectangle (13,5.25);
-  \node[labeltext] at (.3,4.76) {Webpage};
-  \node[anchor=west] at (.3,4.08) {Stores a replay};
-  \foreach \x/\cmd in {6/Left,10.6/Right}
-    \node[command] at (\x,4.08) {\cmd};
-  \node[command,fill=forestGreen,text=white] (jump) at (8.3,4.08) {Jump};
-  \draw[rounded corners=3pt,forestGreen,fill=white]
-    (.3,.3) rectangle (12.7,2.85);
-  \node[labeltext] at (.6,2.35) {Game};
-  \node[anchor=west] at (.6,1.52) {Applies a transition};
-  \node[forestGreen] (fn) at (8.3,2.12) {$\mathrm{jump}\colon\mathrm{State}\to\mathrm{State}$};
-  \draw[->,sea] (jump.south)--node[right,font=\small] {Replay this command} (fn.north);
-  \node (start) at (5.9,1.02) {Grounded};
-  \node (finish) at (10.7,1.02) {Airborne};
-  \draw[->,sea] (start)--node[above] {$\mathrm{jump}$} (finish);
+    (0,0) rectangle (13,5.55);
+  \node[layer] at (.3,5.1) {Webpage};
+  \node[anchor=west] at (.3,4.36) {Stores the function on a button};
+  \node[fill=forestGreen,text=white,rounded corners=3pt,minimum width=1.6cm,
+        minimum height=.73cm,font=\bfseries] (button) at (7.4,4.36) {Jump};
+  \node[code] at (10.57,4.36)
+    {$\mathrm{button.action} = \textcolor{forestGreen}{\mathbf{jump}}$};
+  \draw[forestGreen,rounded corners=3pt,fill=white]
+    (.35,.35) rectangle (12.65,3.05);
+  \draw[->,sea,very thick] (button.south)--node[right,font=\small] {Click} (7.4,3.05);
+  \node[layer] at (.62,2.58) {Game};
+  \node[anchor=west] at (.62,1.9) {Applies it to the current state};
+  \node[code,anchor=west] at (.62,1.1)
+    {$s'=\textcolor{forestGreen}{\mathbf{jump}}(s)$};
+  \foreach \x/\h/\captiontext in {7.4/1.26/Grounded,11/2.04/Airborne}{
+    \draw[ink!60] (\x-.74,1.25)--(\x+.74,1.25);
+    \node[font=\small] at (\x,.85) {\captiontext};
+    \begin{scope}[shift={(\x,\h)}]
+      \fill[player] (-.25,0) rectangle (.25,.52);
+      \foreach \eye in {-.05,.14} \fill[white] (\eye,.33) circle (.045);
+    \end{scope}
+  }
+  \draw[->,sea] (7.85,1.6) to[bend left=22] (10.52,2.28);
 \end{tikzpicture}
 
 \medskip
-The webpage can store, copy, or transmit \texttt{Jump} without moving the player.
-The game changes state when it executes the command.
+Storing $\mathrm{jump}$ leaves the player grounded.\\
+Applying $\mathrm{jump}(s)$ returns the airborne state.
 \end{frame}
