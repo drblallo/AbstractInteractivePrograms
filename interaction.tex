@@ -242,7 +242,7 @@ What happens if the user presses \texttt{A} while viewing a profile?
 
 \begin{frame}{A function in the game is data for the webpage}
 \centering
-\begin{tikzpicture}[ink,thick,>=stealth,
+\begin{tikzpicture}[ink,thick,>=stealth,y=.84cm,
   layer/.style={anchor=west,font=\bfseries,text=forestGreen},
   code/.style={font=\large},
   player/.style={fill=forestGreen,rounded corners=1pt}]
@@ -272,7 +272,10 @@ What happens if the user presses \texttt{A} while viewing a profile?
   \draw[->,sea] (7.85,1.6) to[bend left=22] (10.52,2.28);
 \end{tikzpicture}
 
-\medskip
+\smallskip\small
 Storing $\mathrm{jump}$ leaves the player grounded.\\
 Applying $\mathrm{jump}(s)$ returns the airborne state.
+\par\medskip
+\textcolor{red!80!black}{\textbf{Actions can be part of an outer interactive system’s state\\
+and serve as functions in the inner system.}}
 \end{frame}
