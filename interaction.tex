@@ -115,27 +115,26 @@ The \structure{\textbf{valid actions}} $V(s)\subseteq\Sigma$ are those the user 
 \end{tikzpicture}
 \end{frame}
 
-\begin{frame}{Each action has a type}
+\begin{frame}{Actions as state transitions}
 \centering
 \begin{tikzpicture}[ink,>=stealth,thick,
-  declaration/.style={anchor=west,font=\ttfamily},
+  declaration/.style={anchor=west,font=\small\ttfamily},
   heading/.style={forestGreen,font=\bfseries}]
   \node[heading] at (0,1) {Profile action};
-  \node[heading,anchor=west] at (3,1) {C++ type};
-  \foreach \action/\y in {Edit/0,Save/-1,Cancel/-2}{
+  \node[heading,anchor=west] at (3,1) {C++ function};
+  \foreach \action/\fn/\y in {Edit/edit/0,Save/save/-1,Cancel/cancel/-2}{
     \node[rounded corners=2pt,fill=forestGreen,text=white,
           minimum width=2.6cm,minimum height=.65cm,font=\bfseries]
           at (0,\y) {\action};
-    \node[declaration] at (3,\y) {struct \action{} \{\};};
+    \node[declaration] at (3,\y) {State \fn(State s);};
   }
   \node[draw=sea,rounded corners=2pt,minimum width=2.6cm,
         minimum height=.65cm,font=\ttfamily] at (0,-3) {fillField};
-  \node[declaration] at (3,-3) {struct FillField \{ std::string text; \};};
+  \node[declaration] at (3,-3) {State fillField(State s, std::string text);};
   \foreach \y in {0,-1,-2,-3}
     \draw[->,sea] (1.55,\y)--(2.85,\y);
 \end{tikzpicture}
 
 \bigskip
-Each button click has its own empty class. A \texttt{FillField} action
-also carries the text the user entered.
+For each valid action, the function takes the current state and returns the next state. For example, $s_1 = \texttt{edit}(s_0)$.
 \end{frame}
