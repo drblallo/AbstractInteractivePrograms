@@ -1,12 +1,12 @@
-\definecolor{ink}{HTML}{20385A}
-\definecolor{sea}{HTML}{00867F}
+\definecolor{ink}{HTML}{193D30}
+\definecolor{sea}{HTML}{16804A}
 \definecolor{skyblue}{HTML}{3868CA}
 \tikzset{
   pics/site/.style={code={
     \filldraw[fill=white,rounded corners=2pt] (0,-.68) rectangle (1.95,.68);
     \fill[ink] (0,.4) rectangle (1.95,.65);
     \foreach \x in {.14,.29,.44} \fill[white] (\x,.53) circle (.035);
-    \fill[skyblue!18] (.13,-.51) rectangle (.63,.26);
+    \fill[forestGreen!18] (.13,-.51) rectangle (.63,.26);
     \foreach \y in {.18,.04,-.10} \draw[ink!55,thick] (.8,\y)--(1.76,\y);
     \fill[sea,rounded corners=1pt] (.8,-.52) rectangle (1.55,-.25);
     \draw[white] (1.04,-.38)--(1.30,-.38) (1.23,-.45)--(1.30,-.38)--(1.23,-.31);
@@ -35,17 +35,17 @@
   \fill[ink] (1.17,.23) .. controls (.78,.92) and (1.77,1.08) .. (1.85,.61)
     --(1.49,.62)--(1.40,.34)--cycle;
   \fill[ink] (1.70,.47) circle (.033);
-  \fill[skyblue] (.79,-.85)--(.87,-.33) .. controls (.92,.26) and (1.91,.26) ..
+  \fill[forestGreen] (.79,-.85)--(.87,-.33) .. controls (.92,.26) and (1.91,.26) ..
     (2,-.33)--(2.07,-.85)--cycle;
   \draw[orange!50,line width=5pt] (2.48,-.57)--(3.22,-.29)--(3.59,-.29);
-  \draw[skyblue!75!ink,line width=8pt] (1.66,-.24)--(2.12,-.72)--(2.63,-.52);
+  \draw[forestGreen!75!ink,line width=8pt] (1.66,-.24)--(2.12,-.72)--(2.63,-.52);
   \foreach \a in {45,90,135} \draw[sea,thick] (3.59,-.29) ++(\a:.14)--++(\a:.12);
 }{1\quad Interaction}{A user clicks a button or a client sends a request.
 How does the server decide which actions are legal next?}
 \scopeRow{
   \pic {mapping};
   \foreach \i/\x/\y in {0/3.72/0,1/5/.55,2/5/-.55}
-    \node[circle,draw,fill=skyblue!9,inner sep=2pt,font=\scriptsize] (q\i) at (\x,\y) {$q_\i$};
+    \node[circle,draw,fill=forestGreen!9,inner sep=2pt,font=\scriptsize] (q\i) at (\x,\y) {$q_\i$};
   \draw[->,>=stealth] (q0)--(q1);
   \draw[->,>=stealth] (q1)--(q2);
   \draw[->,>=stealth] (q2)--(q0);
