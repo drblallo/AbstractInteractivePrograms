@@ -169,3 +169,27 @@ Let $\Sigma$ be the set of keystrokes. What happens when we press \texttt{A}?
 \small The keyboard registers every keystroke. The page accepts it as text
 only when the name field is active.
 \end{frame}
+
+\begin{frame}{How programs handle invalid input}
+\centering
+What happens if the user presses \texttt{A} while viewing a profile?
+
+\bigskip
+\begin{tikzpicture}[ink,thick,>=stealth,
+  policy/.style={draw=forestGreen,fill=forestGreen!6,rounded corners=3pt,
+    minimum width=3.55cm,minimum height=.95cm,font=\bfseries},
+  outcome/.style={anchor=west,text width=6.7cm,font=\small}]
+  \node[draw,rounded corners=3pt,minimum size=1cm,font=\large\bfseries] (key) {A};
+  \foreach \y/\labeltext in {1.8/Unconstrained,0/Validated,-1.8/Unchecked}{
+    \node[policy] (policy) at (3.85,\y) {\labeltext};
+    \draw[->,sea,rounded corners] (key.east)--(1.25,0)|-(policy.west);
+    \draw[->,sea] (policy.east)--++(.75,0);
+  }
+  \node[outcome] at (6.5,1.8) {The keyboard registers every keystroke.
+    No input in $\Sigma$ is invalid.};
+  \node[outcome] at (6.5,0) {The page checks whether editing is active.
+    It rejects the keystroke and leaves the profile unchanged.};
+  \node[outcome] at (6.5,-1.8) {The page assumes an editor exists.
+    Writing to a missing editor can crash the program or leave its state unknown.};
+\end{tikzpicture}
+\end{frame}
