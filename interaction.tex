@@ -194,39 +194,39 @@ What happens if the user presses \texttt{A} while viewing a profile?
 \end{tikzpicture}
 \end{frame}
 
-\begin{frame}{Interactive systems can nest inside one another}
+\begin{frame}{Nested interactive systems: from a keypress to a network signal}
 \centering
 \begin{tikzpicture}[ink,thick,>=stealth,
-  heading/.style={forestGreen,font=\bfseries}]
-  \node[heading] at (0,.65) {A game in a browser};
-  \node[heading] at (7,.65) {HTTP over TCP/IP};
-  \foreach \i/\labeltext/\shade/\event in {
-    0/Browser/4/Dispatch keydown,
-    1/Webpage/12/Forward Space,
-    2/Game/22/Record key press}{
+  stage/.style={font=\bfseries,text=forestGreen},
+  event/.style={midway,right=3pt,font=\small,text=ink}]
+  \node[stage] at (0,.66) {1\quad Interpret the Space key};
+  \node[stage] at (7,.66) {2\quad Send the jump to the server};
+
+  % Boxes show containment. Arrows trace one key event.
+  \foreach \i/\component/\shade/\action in {
+    0/Browser/4/Dispatch \texttt{keydown},
+    1/Webpage/11/Pass Space to the game,
+    2/Game/19/Look up the key binding}{
     \draw[forestGreen,rounded corners=4pt,fill=forestGreen!\shade]
-      (-3+.32*\i,-1.35*\i) rectangle (3-.32*\i,-5.43+.19*\i);
-    \node at (0,-.35-1.35*\i) {\labeltext};
-    \draw[->,sea] (-1.65,-.65-1.35*\i) -- ++(0,-.68)
-      node[midway,right=3pt,font=\scriptsize,text=ink] {\event};
+      (-3.15+.23*\i,-1.34*\i) rectangle (3.15-.23*\i,-5.64+.18*\i);
+    \node[font=\bfseries,anchor=west] at (-2.32,-.34-1.34*\i) {\component};
+    \draw[->,sea] (-2.12,-.63-1.34*\i) -- ++(0,-.7) node[event] {\action};
   }
-  \node[rounded corners=3pt,fill=forestGreen,text=white,
-        minimum width=4.08cm,minimum height=.81cm] at (0,-4.46) {Input manager};
-  \foreach \i/\protocol in {0/HTTP messages,1/TCP segments,2/IP packets,
-                            3/Ethernet frames,4/Physical signals (Layer 1)}{
-    \node[draw=forestGreen,rounded corners=2pt,fill=forestGreen!7,
-          minimum width=6.4cm,minimum height=.62cm,font=\small]
-          at (7,-.31-1.2*\i) {\protocol};
+  \fill[forestGreen,rounded corners=3pt] (-2.46,-4.02) rectangle (2.46,-5.1);
+  \node[white,font=\bfseries] at (0,-4.31) {Input manager};
+  \node[white] at (0,-4.8) {$\mathtt{Space}\mapsto\mathtt{jump}$};
+
+  % Follow a small HTTP request that fits in one TCP segment.
+  \foreach \i/\layer in {0/HTTP,1/TCP,2/IP,3/Ethernet,4/Layer 1: transmit signals}{
+    \node[anchor=west,draw=forestGreen,fill=forestGreen!6,
+          rounded corners=2pt,minimum width=6.2cm,minimum height=.62cm,
+          font=\bfseries,align=left,text width=5.9cm]
+          at (3.9,-.31-1.25*\i) {\layer};
   }
-  \foreach \i/\downtext/\uptext in {
-    0/Write bytes/Read bytes,
-    1/Send segment/Deliver segment,
-    2/Send packet/Deliver packet,
-    3/Transmit bits/Receive bits}{
-    \draw[->,sea] (6.86,-.63-1.2*\i)--++(0,-.56)
-      node[midway,left,font=\scriptsize,text=ink] {\downtext};
-    \draw[->,sea] (7.14,-1.19-1.2*\i)--++(0,.56)
-      node[midway,right,font=\scriptsize,text=ink] {\uptext};
+  \foreach \i/\action in {0/Write \texttt{POST /jump} request bytes,
+    1/Package the bytes in a segment,2/Wrap the segment in a packet,
+    3/Wrap the packet in a frame}{
+    \draw[->,sea] (4.24,-.64-1.25*\i)--++(0,-.59) node[event] {\action};
   }
 \end{tikzpicture}
 \end{frame}
