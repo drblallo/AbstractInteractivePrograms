@@ -1,30 +1,67 @@
 \section{Interaction}
-\begin{frame}{The interaction loop}
-\centering
-\renewcommand{\arraystretch}{1.45}
-\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lll@{}}
- & \structure{\textbf{What the machine does}} & \structure{\textbf{Next input}} \\
-\textbf{Form} & Displays a validation error & A user edits a field \\
-\textbf{Game} & Renders a frame & A player presses a key \\
-\textbf{Server} & Sends a response & A client sends a request
-\end{tabular*}
+\tikzset{pics/webform/.style={code={
+  \draw[rounded corners=3pt,fill=white] (-1.7,-1.15) rectangle (1.7,1.15);
+  \fill[ink] (-1.7,.78) rectangle (1.7,1.13);
+  \foreach \x in {-1.49,-1.3,-1.11} \fill[white] (\x,.96) circle (.045);
+  \node[anchor=west,font=\scriptsize\bfseries] at (-1.48,.5) {Email};
+  \draw[sea,rounded corners=1pt] (-1.37,-.21) rectangle (1.37,.26);
+  \node[anchor=west,font=\scriptsize\ttfamily] at (-1.35,.03) {#1};
+  \node[fill=forestGreen,text=white,rounded corners=2pt,font=\scriptsize,
+        minimum width=2.74cm] at (0,-.67) {Subscribe};
+}}}
 
-\vspace{2em}
-\begin{tikzpicture}[>=stealth,thick,forestGreen,
-  loopstage/.style={rounded corners,draw,fill=forestGreen!7,minimum width=3.6cm,
-               minimum height=.9cm,font=\bfseries}]
-  \node[loopstage] (act) {Act};
-  \node[loopstage] (wait) at (7,0) {Wait for input};
-  \draw[->] (act) -- (wait);
-  \draw[->,rounded corners] (wait.south) -- ++(0,-.7)
-    -| node[pos=.25,fill=white,font=\small] {Event or \texttt{None}} (act.south);
+\begin{frame}{Three interactive systems}
+\centering
+\begin{tikzpicture}[ink,thick,>=stealth,line join=round]
+  \pic {webform={ada}};
+  \fill[sea] (-.52,-.12) rectangle (-.49,.18);
+  \begin{scope}[xshift=4.65cm]
+    \draw[fill=ink,rounded corners=3pt] (-1.7,-1.15) rectangle (1.7,1.15);
+    \foreach \y/\c in {.8/orange!85,.49/white,.18/green!55!white}
+      \foreach \x in {-1.5,-.89,-.28,.33,.94}
+        \fill[\c,rounded corners=1pt] (\x,\y) rectangle ++(.55,.23);
+    \draw[white,dashed] (-1.1,-.12)--(-.32,-.86)--(.48,-.25);
+    \fill[orange] (.48,-.25) circle (.11);
+    \fill[white,rounded corners=2pt] (-.91,-1) rectangle (.27,-.86);
+  \end{scope}
+  \begin{scope}[xshift=9.3cm]
+    \foreach \y in {-.65,0,.65}{
+      \draw[fill=ink,rounded corners=2pt] (-1.8,\y-.27) rectangle (-.26,\y+.27);
+      \fill[green!60!white] (-1.56,\y) circle (.065);
+      \foreach \x in {-.92,-.76,-.60,-.44}
+        \draw[white] (\x,\y-.11)--(\x,\y+.11);
+    }
+    \draw[<->,sea,very thick] (-.15,0)--(.72,0);
+    \draw[fill=sea!10,rounded corners=2pt] (.84,-.32) rectangle (1.96,.5);
+    \draw (1.4,-.32)--(1.4,-.54) (1.05,-.54)--(1.75,-.54);
+    \node[font=\scriptsize\ttfamily] at (1.4,.09) {>\_};
+  \end{scope}
+  \foreach \x/\titletext/\captiontext in
+    {0/Web form/A user types an address,4.65/Game/A player moves the paddle,9.3/Server/A client sends a request}{
+    \node[forestGreen,font=\bfseries] at (\x,-1.75) {\titletext};
+    \node[font=\small] at (\x,-2.36) {\captiontext};
+  }
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{The interaction loop of a web form}
+\centering
+\begin{tikzpicture}[ink,thick,>=stealth]
+  \pic {webform={ada}};
+  \node[forestGreen,font=\bfseries] at (0,1.65) {Render the form};
+  \node[forestGreen,font=\bfseries] at (7.5,1.65) {Wait for input};
+  \draw[->,sea,very thick] (1.95,0)--(5.5,0);
+  \foreach \x/\key in {6.4/@,7.5/e,8.6/x}
+    \node[draw,rounded corners=3pt,minimum size=.9cm,fill=sea!8,font=\large\ttfamily]
+      at (\x,0) {\key};
+  \draw[->,sea,very thick,rounded corners] (7.5,-.65)--(7.5,-2)
+    --node[midway,fill=white,text=ink] {The user types \texttt{@}. Append it and redraw.}
+    (0,-2)--(0,-1.33);
 \end{tikzpicture}
 
-\medskip
-\begin{minipage}{.93\linewidth}
-\small
-A blocking wait resumes when an event arrives. A poll can return
-\texttt{None} if no event is available, so a game can advance even
-when the player presses no keys.
+\bigskip
+\begin{minipage}{.9\linewidth}
+\small A blocking wait resumes on the next event. If the website polls instead,
+the poll can return \texttt{None}. The field then stays unchanged.
 \end{minipage}
 \end{frame}
