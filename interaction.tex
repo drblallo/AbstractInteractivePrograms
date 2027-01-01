@@ -133,7 +133,7 @@ An interactive system can be thought of as a state\\
 and a series of functions that transform that state.
 \end{frame}
 
-\begin{frame}{Always valid vs. non-always-valid interactive systems}
+\begin{frame}{Constrained vs. unconstrained input}
 \centering
 Let $\Sigma$ be the set of keystrokes. What happens when we press \texttt{A}?
 
@@ -141,8 +141,8 @@ Let $\Sigma$ be the set of keystrokes. What happens when we press \texttt{A}?
 \begin{tikzpicture}[ink,thick,>=stealth,
   heading/.style={font=\bfseries,text=forestGreen},
   result/.style={font=\small,anchor=west}]
-  \node[heading] at (0,1.9) {Keyboard};
-  \node[heading] at (7,1.9) {Profile webpage};
+  \node[heading] at (0,1.9) {Keyboard (unconstrained)};
+  \node[heading] at (7,1.9) {Profile webpage (constrained)};
   \fill[ink,rounded corners=4pt] (-2.32,-1.12) rectangle (2.32,1.12);
   \foreach \y/\keys in {.7/{Q,W,E,R,T,Y,U},0/{A,S,D,F,G,H,J},-.7/{Z,X,C,V,B,N,M}}{
     \foreach \key [count=\i from -3] in \keys {
