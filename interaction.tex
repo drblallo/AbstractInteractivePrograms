@@ -70,7 +70,7 @@ The \structure{\textbf{interface}} $\Sigma$ is the set of all actions a user can
 The \structure{\textbf{valid actions}} $V(s)\subseteq\Sigma$ are those the user can take in the current state $s$.
 
 \[
-  \Sigma = \{\text{Edit},\,\text{Save},\,\text{Cancel}\}
+  \Sigma = \{\text{Edit},\,\text{\texttt{fill\_field}},\,\text{Save},\,\text{Cancel}\}
 \]
 \centering
 \begin{tikzpicture}[ink,thick,>=stealth,
@@ -111,6 +111,6 @@ The \structure{\textbf{valid actions}} $V(s)\subseteq\Sigma$ are those the user 
   }
   \draw[->,very thick,sea] (2.93,.12)--node[above,font=\small] {Edit} (4.87,.12);
   \node at (0,-1.28) {$V(s_0)=\{\text{Edit}\}$};
-  \node at (7.8,-1.28) {$V(s_1)=\{\text{Save},\,\text{Cancel}\}$};
+  \node at (7.8,-1.28) {$V(s_1)=\{\text{\texttt{fill\_field}},\,\text{Save},\,\text{Cancel}\}$};
 \end{tikzpicture}
 \end{frame}
