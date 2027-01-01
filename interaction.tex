@@ -114,3 +114,28 @@ The \structure{\textbf{valid actions}} $V(s)\subseteq\Sigma$ are those the user 
   \node at (7.8,-1.28) {$V(s_1)=\{\text{\texttt{fill\_field}},\,\text{Save},\,\text{Cancel}\}$};
 \end{tikzpicture}
 \end{frame}
+
+\begin{frame}{Each action has a type}
+\centering
+\begin{tikzpicture}[ink,>=stealth,thick,
+  declaration/.style={anchor=west,font=\ttfamily},
+  heading/.style={forestGreen,font=\bfseries}]
+  \node[heading] at (0,1) {Profile action};
+  \node[heading,anchor=west] at (3,1) {C++ type};
+  \foreach \action/\y in {Edit/0,Save/-1,Cancel/-2}{
+    \node[rounded corners=2pt,fill=forestGreen,text=white,
+          minimum width=2.6cm,minimum height=.65cm,font=\bfseries]
+          at (0,\y) {\action};
+    \node[declaration] at (3,\y) {struct \action{} \{\};};
+  }
+  \node[draw=sea,rounded corners=2pt,minimum width=2.6cm,
+        minimum height=.65cm,font=\ttfamily] at (0,-3) {fill\_field};
+  \node[declaration] at (3,-3) {struct FillField \{ std::string text; \};};
+  \foreach \y in {0,-1,-2,-3}
+    \draw[->,sea] (1.55,\y)--(2.85,\y);
+\end{tikzpicture}
+
+\bigskip
+Each button click has its own empty class. A \texttt{FillField} action
+also carries the text the user entered.
+\end{frame}
