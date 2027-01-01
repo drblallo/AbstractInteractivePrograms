@@ -7,21 +7,7 @@
 \begin{document}
 \frame{\titlepage}
 
-\begin{frame}{Scope: interaction as parsing}
-\begin{enumerate}
-  \setlength{\itemsep}{1em}
-  \item \textbf{The interaction problem}\\
-    A shell receives commands from a person or another program.
-    After each line, should it execute, request more input, or report an error?
-  \item \textbf{From grammar to program}\\
-    We ask when a parser generator can produce a parser that makes
-    the same decisions as a hand-written command reader after every input prefix.
-  \item \textbf{The limits of regular languages}\\
-    A shell can nest subshells to arbitrary depth. We will see why
-    matching their parentheses requires more memory than finite control
-    provides and how an LR parser uses a stack.
-\end{enumerate}
-\end{frame}
+\input{scope}
 
 \begin{frame}{Suspension at a token boundary}
 For the grammar $S\to a\,b$, a parser that has consumed $a$ must distinguish a temporary lack of input from end of stream.
