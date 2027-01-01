@@ -193,3 +193,33 @@ What happens if the user presses \texttt{A} while viewing a profile?
     Writing to a missing editor can crash the program or leave its state unknown.};
 \end{tikzpicture}
 \end{frame}
+
+\begin{frame}{Interactive systems can nest inside one another}
+\centering
+\begin{tikzpicture}[ink,thick,>=stealth,
+  heading/.style={forestGreen,font=\bfseries}]
+  \node[heading] at (0,.65) {A game in a browser};
+  \node[heading] at (7,.65) {HTTP over TCP/IP};
+  \foreach \i/\labeltext/\shade in {0/Browser/4,1/Webpage/12,2/Game/22}{
+    \draw[forestGreen,rounded corners=4pt,fill=forestGreen!\shade]
+      (-2.9+.38*\i,-.91*\i) rectangle (2.9-.38*\i,-4.32+.25*\i);
+    \node at (0,-.45-.91*\i) {\labeltext};
+  }
+  \node[rounded corners=3pt,fill=forestGreen,text=white,
+        minimum width=3.52cm,minimum height=.84cm] at (0,-3.15) {Input manager};
+  \foreach \i/\protocol in {0/HTTP messages,1/TCP segments,2/IP packets,
+                            3/Ethernet frames,4/Physical signals (Layer 1)}{
+    \node[draw=forestGreen,rounded corners=2pt,fill=forestGreen!7,
+          minimum width=5.8cm,minimum height=.64cm,font=\small]
+          at (7,-.32-.92*\i) {\protocol};
+    \ifnum\i>0
+      \draw[->,sea] (6.7,.26-.92*\i)--++(0,-.26);
+      \draw[->,sea] (7.3,.01-.92*\i)--++(0,.26);
+    \fi
+  }
+\end{tikzpicture}
+
+\medskip
+Each component has its own state and interface. An output from one
+component can become an input to another.
+\end{frame}
