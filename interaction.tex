@@ -116,24 +116,13 @@ The \structure{\textbf{valid actions}} $V(s)\subseteq\Sigma$ are those the user 
 \end{frame}
 
 \begin{frame}{Actions as state transitions}
-Let $S$ be the set of profile states. For each action $a\in\Sigma$, define
-the states in which it is valid by
-\[
-  \structure{S_a = \{s\in S \mid a\in V(s)\}.}
-\]
+\large
 \[
 \begin{aligned}
-  \mathrm{Edit}      &\colon S_{\mathrm{Edit}} \to S \\
-  \mathrm{Save}      &\colon S_{\mathrm{Save}} \to S \\
-  \mathrm{Cancel}    &\colon S_{\mathrm{Cancel}} \to S \\
-  \mathrm{fillField} &\colon S_{\mathrm{fillField}} \times \mathrm{String} \to S
+  \mathrm{edit}(\mathrm{State}) &\to \mathrm{State} \\[.5em]
+  \mathrm{save}(\mathrm{State}) &\to \mathrm{State} \\[.5em]
+  \mathrm{cancel}(\mathrm{State}) &\to \mathrm{State} \\[.5em]
+  \mathrm{fillField}(\mathrm{State},\mathrm{String}) &\to \mathrm{State}
 \end{aligned}
 \]
-\begin{block}{Editing a profile}
-\[
-  s_1 = \mathrm{Edit}(s_0), \qquad
-  s_2 = \mathrm{fillField}(s_1,\text{“Ada”}), \qquad
-  s_3 = \mathrm{Save}(s_2).
-\]
-\end{block}
 \end{frame}
