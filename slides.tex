@@ -5,10 +5,16 @@
 \setbeamercolor{structure}{fg=forestGreen}
 \date{}
 \setbeamertemplate{navigation symbols}{}
+\setbeamercolor{section banner}{fg=forestGreen,bg=forestGreen!8}
+\setbeamertemplate{headline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=4ex,dp=1.5ex,leftskip=1em]{section banner}
+    \small\bfseries Part \thesection\quad\insertsectionhead
+  \end{beamercolorbox}}
 \begin{document}
-\frame{\titlepage}
+\frame[plain]{\titlepage}
 
 \input{scope}
+\input{interaction}
 
 \begin{frame}{Suspension at a token boundary}
 For the grammar $S\to a\,b$, a parser that has consumed $a$ must distinguish a temporary lack of input from end of stream.

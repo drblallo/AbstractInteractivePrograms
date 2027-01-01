@@ -1,0 +1,30 @@
+\section{Interaction}
+\begin{frame}{The interaction loop}
+\centering
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lll@{}}
+ & \structure{\textbf{What the machine does}} & \structure{\textbf{Next input}} \\
+\textbf{Form} & Displays a validation error & A user edits a field \\
+\textbf{Game} & Renders a frame & A player presses a key \\
+\textbf{Server} & Sends a response & A client sends a request
+\end{tabular*}
+
+\vspace{2em}
+\begin{tikzpicture}[>=stealth,thick,forestGreen,
+  loopstage/.style={rounded corners,draw,fill=forestGreen!7,minimum width=3.6cm,
+               minimum height=.9cm,font=\bfseries}]
+  \node[loopstage] (act) {Act};
+  \node[loopstage] (wait) at (7,0) {Wait for input};
+  \draw[->] (act) -- (wait);
+  \draw[->,rounded corners] (wait.south) -- ++(0,-.7)
+    -| node[pos=.25,fill=white,font=\small] {Event or \texttt{None}} (act.south);
+\end{tikzpicture}
+
+\medskip
+\begin{minipage}{.93\linewidth}
+\small
+A blocking wait resumes when an event arrives. A poll can return
+\texttt{None} if no event is available, so a game can advance even
+when the player presses no keys.
+\end{minipage}
+\end{frame}
